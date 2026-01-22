@@ -1,0 +1,16 @@
+<%- include('partials/header.ejs') %>
+
+ <form action="/post/<%= postId %>/update" method="post">
+  <div class="mb-3">
+   <label class="form-label">Edit the title below</label>
+   <textarea name="title" class="form-control" rows="1" cols="48"><%= postTitle %></textarea>
+  </div>
+  <div class="mb-3">
+   <label class="form-label">Edit the content below</label>
+   <textarea name="content" class="form-control" rows="6" cols="48"><%= postContent %></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+  <a href="/post/<%= postId %>" class="cancel-button">Cancel Update</a>
+ </form>
+
+ <%- include('partials/footer.ejs') %>

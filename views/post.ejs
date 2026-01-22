@@ -1,0 +1,15 @@
+<%- include('partials/header.ejs') %>
+
+ <h1>
+  <%= postTitle %>
+ </h1>
+ <p>
+  <%= postContent %>
+ </p>
+ <form action="/post/<%= postId %>/delete" method="post">
+  <a class="update-button" href="/post/<%= postId %>/update">Update Post</a>
+  <button class="delete-button">Delete Post</button>
+ </form>
+
+
+ <%- include('partials/footer.ejs') %>

@@ -1,0 +1,29 @@
+<%- include('partials/header.ejs') %>
+
+ <h1>Home</h1>
+ <p>&emsp;Welcome to DevQuestRX — where curiosity meets code. This blog is my personal journey into web development,
+  programming, and building real-world projects from scratch. I share what I learn, what breaks, what works, and what I
+  wish I knew earlier — in a simple, honest, no-fluff way.
+  <br>
+  &emsp;Whether you’re a beginner figuring out HTML and JavaScript, or someone exploring backend tools like Node.js and
+  MongoDB, DevQuestRX is about learning by doing. If you enjoy practical tutorials, dev stories, and growth through
+  mistakes, you’re in the right place. Let’s build, break, and level up together.
+  <br>
+ </p>
+
+ <% posts.forEach(post=> { %>
+
+  <h1>
+   <a href="/post/<%= post._id %>">
+    <%= post.title %>
+   </a>
+  </h1>
+  <p class="post-content">
+   <%= post.content %>
+    <% if (post.isTruncated) { %>
+     <a href="/post/<%= post._id %>">Read More</a>
+     <% } %>
+  </p>
+  <% } ); %>
+
+   <%- include('partials/footer.ejs') %>
